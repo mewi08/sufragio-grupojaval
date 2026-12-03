@@ -7,7 +7,3 @@ exports.requireFields = (body = {}, fields) => {
   if (missing.length)
     throw httpError(400, `Campos obligatorios: ${missing.join(", ")}`);
 };
-
-const DOC_REGEX = {
-  DNI: /^\d{8}$/,
-};
