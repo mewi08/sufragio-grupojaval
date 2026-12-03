@@ -1,13 +1,11 @@
 /**
  * @param { import("knex").Knex } knex
- * @returns { Promise<void> } 
+ * @returns { Promise<void> }
  */
-exports.seed = async function(knex) {
-  // Deletes ALL existing entries
-  await knex('table_name').del()
-  await knex('table_name').insert([
-    {id: 1, colName: 'rowValue1'},
-    {id: 2, colName: 'rowValue2'},
-    {id: 3, colName: 'rowValue3'}
+exports.seed = async function (knex) {
+  await knex("comites").insert([
+    { id: 1, nombre: "Comité Central" },
+    { id: 2, nombre: "Comité de Seguridad" },
+    { id: 3, nombre: "Comité de Bienestar" },
   ]);
 };
