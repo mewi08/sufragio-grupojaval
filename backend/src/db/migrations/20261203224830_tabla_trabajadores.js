@@ -11,7 +11,7 @@ exports.up = async function (knex) {
     t.string("dni", 8).notNullable();
     t.enu("genero", ["f", "m"]).notNullable();
     t.date("fecha_nacimiento").notNullable();
-    t.enu("tipo_contrato", ["directo", "tercero"]);
+    t.enu("tipo_contrato", ["directo", "tercero"]).notNullable();
     t.timestamps(true, true);
   });
 };
