@@ -6,7 +6,7 @@ exports.up = async function(knex) {
   await knex.schema.createTable('candidatos', (t) => {
     t.increments('id').primary();
     t.integer('idtrabajador').unsigned().notNullable().references('id').inTable('trabajadores').onDelete('RESTRICT');
-    t.integer('idelecciones').unsigned().notNullable().references('id').inTable('elecciones').onDelete('RESTRICT');
+    t.integer('ideleccion').unsigned().notNullable().references('id').inTable('elecciones').onDelete('RESTRICT');
     t.string('slogan', 200).notNullable();
     t.timestamps(true, true);
   });
