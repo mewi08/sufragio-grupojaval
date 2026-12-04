@@ -13,13 +13,13 @@ const allowedFields = [
   "tipo_contrato",
 ];
 
-const baseQuery = () => db("trabajadores").select(...allowedFields);
+const baseQuery = () => db("trabajadores").select("id", ...allowedFields);
 
 exports.list = () =>
   baseQuery().orderBy("ape_paterno").orderBy("ape_materno").orderBy("nombres");
 
 exports.get = async (id) => {
-  const row = await baseQuery().where({ id });
+  const row = await baseQuery().where({ id }).first();
   if (!row) throw httpError(404, "Trabajador no encontrado");
   return row;
 };
