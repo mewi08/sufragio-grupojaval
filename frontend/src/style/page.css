@@ -1,0 +1,41 @@
+/* Estructura de la página */
+
+.page-shell {
+  min-height: 100dvh;
+  background: #f3f4f6;
+}
+
+.page {
+  max-width: 64rem;
+  padding: 1.5rem 1rem 3rem;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 1.25rem;
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  color: var(--text-soft);
+}
+
+.page-action {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .page {
+    padding-top: 2.5rem;
+  }
+}

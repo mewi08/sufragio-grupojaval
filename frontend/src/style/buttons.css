@@ -1,0 +1,30 @@
+/* Botones */
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: var(--paper);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-soft);
+}
+
+.btn-danger {
+  color: var(--paper);
+  background: var(--error-border);
+}
+
+.btn-danger:hover {
+  background: var(--error);
+}
+
+@media (min-width: 40rem) {
+  .btn-block {
+    width: auto;
+  }
+}

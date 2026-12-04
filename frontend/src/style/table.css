@@ -1,0 +1,42 @@
+/* Tabla */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.table th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.table .is-editing {
+  background: var(--primary-soft);
+}
+
+.table .actions {
+  text-align: right;
+}
+
+.table .actions .btn {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  margin-left: 0.5rem;
+}
+
+.table-empty {
+  margin: 0;
+  color: var(--text-soft);
+}
