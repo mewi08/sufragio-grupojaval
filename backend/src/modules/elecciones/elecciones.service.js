@@ -59,10 +59,14 @@ exports.getElectionResults = async (idcomite) => {
 exports.getActiveElections = async () => {
   const { fechaHoy, horaHoy } = getCurrentDateTime();
 
-  return db("elecciones")
+  const rows = await db("elecciones")
     .whereRaw("DATE(fecha) = ?", [fechaHoy])
     .where("hora_inicio", "<=", horaHoy)
     .where("hora_fin", ">=", horaHoy);
+
+  if(rows.length === 0) throw httpError(404, "No hay comicios activos");
+
+  return rows;
 };
 
 exports.registerVote = async (data) => {
@@ -84,7 +88,7 @@ exports.registerVote = async (data) => {
     const participacion = await trx("participaciones").where({ ideleccion, idtrabajador }).first();
     
     if (hora_inicio > horaHoy || hora_fin < horaHoy || fecha !== fechaHoy)
-      throw httpError(409, "No puedes acceder al comisio");
+      throw httpError(409, "No puedes acceder al comicio");
 
     if (participacion)
       throw httpError(409, "Ya has participado en esta elección");
