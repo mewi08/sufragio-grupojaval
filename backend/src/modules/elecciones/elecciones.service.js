@@ -91,8 +91,9 @@ exports.registerVote = async (data) => {
       ).where({ id: ideleccion }).first();
 
     const participacion = await trx("participaciones").where({ ideleccion, idtrabajador }).first();
-    
-    if (hora_inicio > horaHoy || hora_fin < horaHoy || fecha !== fechaHoy)
+    const comicioNoDisponible = fecha !== fechaHoy || horaHoy < hora_inicio || horaHoy > hora_fin;
+
+    if (comicioNoDisponible)
       throw httpError(409, "No puedes acceder al comicio");
 
     if (participacion)
