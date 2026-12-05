@@ -14,6 +14,15 @@ const baseQuery = (idcomite) =>
     .join("elecciones as e", "e.id", "c.ideleccion")
     .where({ "e.idcomite": idcomite });
 
+const getCurrentDateTime = () => {
+  const ahora = new Date();
+
+  return {
+    fechaHoy: ahora.toLocaleDateString("en-CA"),
+    horaHoy: ahora.toLocaleTimeString("es-PE", { hour12: false }),
+  };
+};
+
 exports.getCandidates = async (idcomite) => {
   const candidatos = await baseQuery(idcomite);
   const propuestas = await db("candidatos as c")
@@ -47,13 +56,19 @@ exports.getElectionResults = async (idcomite) => {
   return data;
 };
 
+exports.getActiveElections = async () => {
+  const { fechaHoy, horaHoy } = getCurrentDateTime();
+
+  return db("elecciones")
+    .whereRaw("DATE(fecha) = ?", [fechaHoy])
+    .where("hora_inicio", "<=", horaHoy)
+    .where("hora_fin", ">=", horaHoy);
+};
+
 exports.registerVote = async (data) => {
   if (!data) throw httpError("Datos inválidos");
   const { dni, idcandidato } = data;
-
-  const ahora = new Date();
-  const fechaHoy = ahora.toLocaleDateString("en-CA");
-  const horaHoy = ahora.toLocaleTimeString("es-PE", { hour12: false });
+  const { fechaHoy, horaHoy } = getCurrentDateTime();
 
   return db.transaction(async (trx) => {
     const [idtrabajador] = await trx("trabajadores").where({ dni }).pluck("id");
