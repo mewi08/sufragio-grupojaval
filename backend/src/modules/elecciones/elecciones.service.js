@@ -30,9 +30,11 @@ exports.getCandidates = async (idcomite) => {
     .join("elecciones as e", "e.id", "c.ideleccion")
     .select("c.id as idcandidato", "p.id", "p.descripcion");
 
-  const data = {};
+  if (candidatos.length === 0) throw httpError(404, "No hay candidatos"); 
+
+  const rows = {};
   candidatos.forEach((row) => {
-    data[row.id] = {
+    rows[row.id] = {
       candidato: row.candidato,
       slogan: row.slogan,
       propuestas: propuestas
@@ -44,16 +46,19 @@ exports.getCandidates = async (idcomite) => {
     };
   });
 
-  return data;
+  return rows;
 };
 
 exports.getElectionResults = async (idcomite) => {
-  const data = await baseQuery(idcomite)
+  const rows = await baseQuery(idcomite)
     .count("* as votos")
     .leftJoin("sufragios as s", "s.idcandidato", "c.id")
     .groupBy("c.id")
     .orderBy("votos", "desc");
-  return data;
+  
+  if(rows.length === 0) throw httpError(404, "No hay resultados por el momento");
+
+  return rows;
 };
 
 exports.getActiveElections = async () => {
