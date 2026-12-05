@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import AppLayout from "./components/layout/app-layout";
 import Panel from "./modules/panel/home";
 import Workers from "./modules/trabajadores/trabajadores";
+import Sufragios from "./modules/elecciones/sufragios";
 
 export default function App() {
   return (
@@ -9,6 +10,7 @@ export default function App() {
       <Route element={<AppLayout />}>
         <Route path="/" element={<Panel />} />
         <Route path="/trabajadores" element={<Workers />} />
+        <Route path="/sufragio" element={<Sufragios />} />
       </Route>
     </Routes>
   );
