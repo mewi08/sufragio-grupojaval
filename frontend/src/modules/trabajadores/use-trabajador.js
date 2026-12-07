@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { create, get, list, remove, update } from "./trabajadores.service";
+import {
+  create,
+  get,
+  list,
+  findWorkerByDni,
+  remove,
+  update,
+} from "./trabajadores.service";
 
 export function useWorkers() {
   const [workers, setWorkers] = useState([]);
@@ -24,6 +31,11 @@ export function useWorkers() {
     };
   }, []);
 
+  const findWorker = async (dni) => {
+    const res = await findWorkerByDni(dni);
+    return res.data;
+  };
+
   const getWorker = async (id) => {
     const res = await get(id);
     return res.data;
@@ -40,5 +52,13 @@ export function useWorkers() {
     await refresh();
   };
 
-  return { workers, loading, error, getWorker, saveWorker, removeWorker };
+  return {
+    workers,
+    loading,
+    error,
+    getWorker,
+    findWorker,
+    saveWorker,
+    removeWorker,
+  };
 }
