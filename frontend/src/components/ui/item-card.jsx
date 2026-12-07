@@ -1,6 +1,5 @@
 export function ItemCard(props) {
-  const { title, description, details = [], children } = props;
-
+  const { title, description, details = [], content, children } = props;
   return (
     <article className="item-card">
       <div className="item-card-main">
@@ -18,6 +17,8 @@ export function ItemCard(props) {
           ))}
         </dl>
       )}
+
+      {content}
 
       {children && <div className="item-card-actions">{children}</div>}
     </article>
