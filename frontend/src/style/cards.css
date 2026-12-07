@@ -38,3 +38,42 @@
   background: var(--primary-soft);
   border-radius: 999px;
 }
+
+
+.item-card {
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.item-card-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.item-card-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.item-card-details > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-card-details dt {
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+.item-card-details dd {
+  margin: 0.125rem 0 0;
+  font-weight: 600;
+  color: var(--ink);
+}

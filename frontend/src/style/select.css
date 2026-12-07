@@ -1,0 +1,40 @@
+/* ---------- Select reutilizable ---------- */
+
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+  font: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  background-position: right 0.75rem center;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  margin-bottom: 1rem;
+}
+
+.select:hover:not(:disabled) {
+  border-color: #9ca3af;
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.25);
+}
+
+.select:disabled {
+  color: #9ca3af;
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+/* Variante de tamaño pequeño, opcional */
+.select--sm {
+  min-height: 2.25rem;
+  font-size: 0.875rem;
+}
