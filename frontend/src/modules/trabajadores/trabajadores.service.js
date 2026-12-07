@@ -1,7 +1,7 @@
-import { api } from "../../api/request";
+import { callApi } from "../../api/request";
 
-export const list = () => api.get("/trabajadores");
-export const get = (id) => api.get(`/trabajadores/${id}`);
-export const create = (data) => api.post("/trabajadores", data);
-export const update = (id, data) => api.put(`/trabajadores/${id}`, data);
-export const remove = (id) => api.delete(`/trabajadores/${id}`);
+export const list = () => callApi.get("/trabajadores");
+export const get = (id) => callApi.get(`/trabajadores/${id}`);
+export const create = (data) => callApi.post("/trabajadores", data);
+export const update = (id, data) => callApi.put(`/trabajadores/${id}`, data);
+export const remove = (id) => callApi.delete(`/trabajadores/${id}`);
