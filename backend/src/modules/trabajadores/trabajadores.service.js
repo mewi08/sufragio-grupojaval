@@ -24,6 +24,19 @@ exports.get = async (id) => {
   return row;
 };
 
+exports.findWorkerByDni = async (dni) => {
+  const row = await db("trabajadores")
+    .select(
+      "id", db.raw("CONCAT(nombres, ' ', ape_paterno, ' ', ape_materno) AS nombre")
+    )
+    .where({ dni })
+    .first();
+
+  if (!row) throw httpError(404, "DNI no encontrado");
+  return row;
+};
+
+
 exports.create = async (data) => {
   if (!data) throw httpError(400, "Datos inválidos");
   const cleanData = pick(data, allowedFields);

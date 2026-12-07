@@ -11,6 +11,11 @@ exports.get = async (req, res) => {
   sendSuccess(res, { data });
 };
 
+exports.findWorkerByDni = async (req, res) => {
+  const data = await service.findWorkerByDni(req.params.dni);
+  sendSuccess(res, { data });
+};
+
 exports.create = async (req, res) => {
   const id = await service.create(req.body);
   sendSuccess(res, { data: id }, 201);
