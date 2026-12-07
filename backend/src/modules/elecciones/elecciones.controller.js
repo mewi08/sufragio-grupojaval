@@ -2,17 +2,22 @@ const service = require("./elecciones.service");
 const { sendSuccess } = require("../../shared/utils/response");
 
 exports.getCandidates = async (req, res) => {
-  const data = await service.getCandidates(req.params.idcomite);
+  const data = await service.getCandidates(req.params.ideleccion);
   sendSuccess(res, { data });
 };
 
 exports.getElectionResults = async (req, res) => {
-  const data = await service.getElectionResults(req.params.idcomite);
+  const data = await service.getElectionResults(req.params.ideleccion);
   sendSuccess(res, { data });
 };
 
-exports.getActiveElections = async (req, res) => {
-  const data = await service.getActiveElections();
+exports.getElections = async (req, res) => {
+  const data = await service.getElections();
+  sendSuccess(res, { data });
+}
+
+exports.getActiveElection = async (req, res) => {
+  const data = await service.getActiveElection();
   sendSuccess(res, { data });
 };
 
