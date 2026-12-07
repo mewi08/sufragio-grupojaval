@@ -19,7 +19,7 @@ async function request(endpoint, options = {}) {
   return result;
 }
 
-export const api = {
+export const callApi = {
   get: (endpoint) => request(endpoint),
   post: (endpoint, data) => request(endpoint, { method: "POST", data }),
   put: (endpoint, data) => request(endpoint, { method: "PUT", data }),
