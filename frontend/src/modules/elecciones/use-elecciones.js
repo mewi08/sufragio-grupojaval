@@ -5,7 +5,7 @@ export function useElections() {
   const [elections, setElections] = useState([]);
   const [ideleccion, setIdeleccion] = useState("");
   const [candidates, setCandidates] = useState([]);
-  const [results, setResults] = useState([]);
+  const [electionResults, setElectionResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -21,7 +21,7 @@ export function useElections() {
   useEffect(() => {
     if (!ideleccion) {
       setCandidates([]);
-      setResults([]);
+      setElectionResults([]);
       return;
     }
 
@@ -31,7 +31,7 @@ export function useElections() {
     Promise.all([getCandidates(ideleccion), getElectionResults(ideleccion)])
       .then(([resCandidates, resResults]) => {
         setCandidates(resCandidates.data);
-        setResults(resResults.data);
+        setElectionResults(resResults.data);
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -42,7 +42,7 @@ export function useElections() {
     ideleccion,
     setIdeleccion,
     candidates,
-    results,
+    electionResults,
     loading,
     error,
   };
