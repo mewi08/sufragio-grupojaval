@@ -1,11 +1,18 @@
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useElections } from "../elecciones/use-elecciones";
-import { Page } from "../../components/ui";
+import { Page, Alert, Card } from "../../components/ui";
 import { ElectionSelect } from "../elecciones/select-elecciones";
 
 const trail = [{ label: "Menú" }];
 
 export default function Panel() {
-  const { elections, ideleccion, setIdeleccion, loading } = useElections();
+  const { elections, ideleccion, setIdeleccion, electionResults, loading, error } = useElections();
+
+  const datos = electionResults.map((r) => ({
+    nombre: r.candidato,
+    votos: Number(r.votos),
+  }));
+
   return (
     <Page title="Inicio" subtitle="Resultado de Sufragios" route={trail}>
       <ElectionSelect
@@ -14,6 +21,24 @@ export default function Panel() {
         onChange={setIdeleccion}
         disabled={loading}
       />
+
+      {error && <Alert type="error">{error}</Alert>}
+
+      {ideleccion && !loading && datos.length > 0 && (
+        <Card title="Votos por candidato">
+          <div style={{ width: "100%", height: 320 }}>
+            <ResponsiveContainer>
+              <BarChart data={datos}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="nombre" />
+                <YAxis allowDecimals={false} />
+                <Tooltip />
+                <Bar dataKey="votos" fill="var(--primary)" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+      )}
     </Page>
   );
 }
