@@ -17,7 +17,7 @@ exports.getElections = async (req, res) => {
 }
 
 exports.getActiveElection = async (req, res) => {
-  const data = await service.getActiveElection();
+  const data = await service.getActiveElection(req.params.dni);
   sendSuccess(res, { data });
 };
 

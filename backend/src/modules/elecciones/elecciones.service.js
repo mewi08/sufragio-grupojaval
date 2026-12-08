@@ -22,6 +22,15 @@ const getCurrentDateTime = () => {
   };
 };
 
+const hasAlreadyVoted = async (idtrabajador, ideleccion, trx = db) => {
+  const participacion = await trx("participaciones")
+    .where({ idtrabajador, ideleccion })
+    .first();
+
+  if (participacion)
+    throw httpError(409, "Ya has participado en esta elección");
+};
+
 exports.getCandidates = async (ideleccion) => {
   const candidatos = await baseQuery(ideleccion);
 
@@ -37,7 +46,7 @@ exports.getCandidates = async (ideleccion) => {
     ...c,
     propuestas: propuestas
       .filter((p) => p.idcandidato === c.id)
-      .map((p) => ({ id: p.id, descripcion: p.descripcion }))
+      .map(({id, descripcion}) => ({ id, descripcion }))
   }));
 };
 
@@ -70,7 +79,7 @@ exports.getElections = async () => {
   return rows;
 };
 
-exports.getActiveElection = async () => {
+exports.getActiveElection = async (dni) => {
   const { fechaHoy, horaHoy } = getCurrentDateTime();
   const eleccion = await db("elecciones")
     .select(
@@ -83,10 +92,12 @@ exports.getActiveElection = async () => {
     .where({ fecha: fechaHoy })
     .where("hora_inicio", "<=", horaHoy)
     .where("hora_fin", ">=", horaHoy)
-    .orderBy("hora_inicio", "desc")
     .first();
 
   if (!eleccion) throw httpError(404, "No hay comicios activos");
+
+  const [idtrabajador] = await db("trabajadores").where({ dni }).pluck("id");
+  await hasAlreadyVoted(idtrabajador, eleccion.id);
 
   return eleccion;
 };
@@ -114,16 +125,11 @@ exports.registerVote = async (data) => {
       .where({ id: ideleccion })
       .first();
 
-    const participacion = await trx("participaciones")
-      .where({ ideleccion, idtrabajador })
-      .first();
-    const noDisponible =
-      fecha !== fechaHoy || horaHoy < hora_inicio || horaHoy > hora_fin;
+    await hasAlreadyVoted(idtrabajador, ideleccion, trx);
+
+    const noDisponible = fecha !== fechaHoy || horaHoy < hora_inicio || horaHoy > hora_fin;
 
     if (noDisponible) throw httpError(409, "No puedes acceder al comicio");
-
-    if (participacion)
-      throw httpError(409, "Ya has participado en esta elección");
 
     await trx("participaciones").insert({
       ideleccion,
