@@ -120,15 +120,15 @@ export default function Sufragios() {
         >
           <div className="sufragio-candidatos">
             {candidatos.map((c) => (
-              <ItemCard key={c.id} title={c.candidato} description={c.slogan}>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => setCandidatoElegido(c)}
-                >
-                  Votar
-                </button>
-              </ItemCard>
+              <button
+                key={c.id}
+                type="button"
+                className="candidato-btn"
+                onClick={() => setCandidatoElegido(c)}
+              >
+                <span className="candidato-btn-nombre">{c.candidato}</span>
+                <span className="candidato-btn-slogan">{c.slogan}</span>
+              </button>
             ))}
           </div>
         </Card>
