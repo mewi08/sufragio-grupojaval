@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
 import {
   Alert,
   Card,
@@ -11,10 +11,7 @@ import {
 import WorkerForm from "./trabajador-form";
 import { useWorkers } from "./use-trabajador";
 
-const trail = [
-  { label: "Menú", to: "/" },
-  { label: "Trabajadores" },
-];
+const trail = [{ label: "Menú", to: "/" }, { label: "Trabajadores" }];
 
 const GENDER_LABEL = { f: "Femenino", m: "Masculino" };
 const CONTRACT_LABEL = { directo: "Directo", tercero: "Tercero" };
@@ -66,6 +63,18 @@ export default function Workers() {
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+
+  const PAGE_SIZE = 5;
+
+  const [page, setPage] = useState(1);
+
+  const totalPages = Math.max(1, Math.ceil(workers.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+
+  const pageRows = workers.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
 
   const openCreate = () => {
     setEditing(null);
@@ -137,7 +146,7 @@ export default function Workers() {
       >
         <DataTable
           columns={COLUMNS}
-          rows={workers}
+          rows={pageRows}
           loading={loading}
           error={error}
           editingId={editing?.id}
@@ -145,6 +154,31 @@ export default function Workers() {
           onDelete={askDelete}
         />
       </Card>
+      {totalPages > 1 && (
+        <nav className="pagination" aria-label="Paginación">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+
+          <span>
+            Página {currentPage} de {totalPages}
+          </span>
+
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </nav>
+      )}
 
       <Dialog
         open={formOpen}
