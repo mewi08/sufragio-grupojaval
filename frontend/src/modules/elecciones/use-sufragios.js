@@ -1,36 +1,58 @@
-import { useEffect, useState } from "react";
-import { getActiveElection, getCandidates, registerVote } from "./elecciones.service";
+import { useState } from "react";
+import {
+  getActiveElection,
+  getCandidates,
+  registerVote,
+} from "./elecciones.service";
 
-export function useSufragio(dni) {
+export function useSufragio() {
   const [eleccion, setEleccion] = useState(null);
   const [candidatos, setCandidatos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [mensaje, setMensaje] = useState("");
 
-  useEffect(() => {
-    getActiveElection(dni)
-      .then(async (res) => {
-        setEleccion(res.data);
-        const resCandidatos = await getCandidates(res.data.id);
-        setCandidatos(resCandidatos.data);
-      })
-      .catch((err) => {
-        if (err.status !== 404) setError(err.message);
-      })
-      .finally(() => setLoading(false));
-  }, [dni]);
+  const buscarEleccion = async (dni) => {
+    setLoading(true);
 
-  const votar = async (dni, idcandidato) => {
-    setError("");
     try {
-      const result = await registerVote({ dni, idcandidato });
-      setMensaje(result.message);
+      const res = await getActiveElection(dni);
+      setEleccion(res.data);
+
+      const resCandidatos = await getCandidates(res.data.id);
+      setCandidatos(resCandidatos.data);
     } catch (err) {
-      setError(err.message);
-      return;
+      setEleccion(null);
+      setCandidatos([]);
+      throw err;
+    } finally {
+      setLoading(false);
     }
   };
 
-  return { eleccion, candidatos, loading, error, mensaje, votar };
+  const votar = async (dni, idcandidato) => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await registerVote({ dni, idcandidato });
+      setMensaje(res.message);
+      return true;
+    } catch (err) {
+      setError(err.message);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return {
+    eleccion,
+    candidatos,
+    loading,
+    error,
+    mensaje,
+    votar,
+    buscarEleccion,
+  };
 }
