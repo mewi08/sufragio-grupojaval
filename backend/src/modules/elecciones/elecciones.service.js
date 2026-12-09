@@ -108,10 +108,8 @@ exports.registerVote = async (data) => {
   const { fechaHoy, horaHoy } = getCurrentDateTime();
 
   return db.transaction(async (trx) => {
-    const [idtrabajador] = await trx("trabajadores").where({ dni }).pluck("id");
-    const [ideleccion] = await trx("candidatos")
-      .where({ id: idcandidato })
-      .pluck("ideleccion");
+    const [idtrabajador] = await trx("trabajadores").where({ dni }).forUpdate().pluck("id");
+    const [ideleccion] = await trx("candidatos").where({ id: idcandidato }).pluck("ideleccion");
 
     if (!idtrabajador || !ideleccion)
       throw httpError(404, "Datos no encontrados");
