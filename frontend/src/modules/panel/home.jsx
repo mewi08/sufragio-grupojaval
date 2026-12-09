@@ -8,10 +8,14 @@ const trail = [{ label: "Menú" }];
 export default function Panel() {
   const { elections, ideleccion, setIdeleccion, electionResults, loading, error } = useElections();
 
-  const datos = electionResults.map((r) => ({
-    nombre: r.candidato,
-    votos: Number(r.votos),
-  }));
+  const datos = electionResults.map((e) => {
+    const partes = e.candidato.split(" ");
+
+    return {
+      nombre: `${partes[0]} ${partes.slice(-2).join(" ")}`,
+      votos: Number(e.votos),
+    };
+  });
 
   return (
     <Page title="Inicio" subtitle="Resultado de Sufragios" route={trail}>
