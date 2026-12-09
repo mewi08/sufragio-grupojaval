@@ -42,7 +42,7 @@ exports.create = async (data) => {
   const cleanData = pick(data, allowedFields);
   requireFields(cleanData, allowedFields);
 
-  const ifExists = exports.findWorkerByDni(allowedFields.dni);
+  const ifExists = await exports.findWorkerByDni(cleanData.dni);
   if(ifExists) throw httpError(409, "El DNI ya fue registrado");
 
   const [id] = await db("trabajadores").insert(cleanData);
