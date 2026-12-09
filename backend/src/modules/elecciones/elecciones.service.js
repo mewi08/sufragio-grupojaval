@@ -56,7 +56,7 @@ exports.getElectionResults = async (ideleccion) => {
   const rows = await baseQuery(ideleccion)
     .select(db.raw("COUNT(s.id) AS votos"))
     .leftJoin("sufragios as s", "s.idcandidato", "c.id")
-    .groupBy("c.id", "candidato", "c.slogan")
+    .groupBy("c.id")
     .orderBy("votos", "desc");
 
   if (rows.length === 0)
