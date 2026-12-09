@@ -42,12 +42,14 @@ exports.getCandidates = async (ideleccion) => {
     .whereIn("idcandidato", ids)
     .select("id", "idcandidato", "descripcion");
 
-  return candidatos.map((c) => ({
+  const data = candidatos.map((c) => ({
     ...c,
     propuestas: propuestas
       .filter((p) => p.idcandidato === c.id)
-      .map(({id, descripcion}) => ({ id, descripcion }))
+      .map(({ id, descripcion }) => ({ id, descripcion })),
   }));
+
+  return data;
 };
 
 exports.getElectionResults = async (ideleccion) => {
