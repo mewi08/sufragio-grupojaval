@@ -8,7 +8,6 @@ exports.seed = async function (knex) {
       id: i + 1,
       ideleccion: 1,
       idtrabajador: id,
-      fecha: "2026-09-15",
     })),
 
     // Elección 2: 18 participantes
@@ -17,7 +16,6 @@ exports.seed = async function (knex) {
         id: i + 23,
         ideleccion: 2,
         idtrabajador: id,
-        fecha: "2026-10-20",
       }),
     ),
 
@@ -29,7 +27,6 @@ exports.seed = async function (knex) {
       id: i + 41,
       ideleccion: 3,
       idtrabajador: id,
-      fecha: "2026-11-25",
     })),
   ]);
 };

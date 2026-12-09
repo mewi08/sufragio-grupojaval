@@ -131,11 +131,7 @@ exports.registerVote = async (data) => {
 
     if (noDisponible) throw httpError(409, "No puedes acceder al comicio");
 
-    await trx("participaciones").insert({
-      ideleccion,
-      idtrabajador,
-      fecha: fechaHoy,
-    });
+    await trx("participaciones").insert({ideleccion, idtrabajador});
 
     await trx("sufragios").insert({ idcandidato });
   });

@@ -7,7 +7,6 @@ exports.up = async function (knex) {
     t.increments("id").primary();
     t.integer("ideleccion").unsigned().notNullable().references("id").inTable("elecciones").onDelete("RESTRICT");
     t.integer("idtrabajador").unsigned().notNullable().references("id").inTable("trabajadores").onDelete("RESTRICT");
-    t.date("fecha").notNullable();
     t.timestamps(true, true);
     t.unique(["ideleccion", "idtrabajador"]);
   });
