@@ -70,7 +70,7 @@ export default function Sufragios() {
     const id = candidatoElegido.id;
     setCandidatoElegido(null);
 
-    const ok = await handleVote(id);
+    await handleVote(id);
   };
 
   if (buscando || loading) {
@@ -80,7 +80,7 @@ export default function Sufragios() {
       </Page>
     );
   }
-  console.log({ buscando, loading });
+
   return (
     <Page title="Sufragios" subtitle="Realizar votación" route={trail}>
       {mensaje && <Alert type="success">{mensaje}</Alert>}
