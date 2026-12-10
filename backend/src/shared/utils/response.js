@@ -1,5 +1,5 @@
-exports.sendSuccess = (res, response = {}, statusCode = 200) => {
-  return res.status(statusCode).json({ success: true, ...response });
+exports.sendSuccess = (res, payload = {}, statusCode = 200) => {
+  return res.status(statusCode).json({ success: true, ...payload });
 };
 
 exports.sendError = (res, message, statusCode = 500) =>
