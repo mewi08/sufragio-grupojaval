@@ -23,6 +23,5 @@ export const callApi = {
   get: (endpoint) => request(endpoint),
   post: (endpoint, data) => request(endpoint, { method: "POST", data }),
   put: (endpoint, data) => request(endpoint, { method: "PUT", data }),
-  patch: (endpoint, data) => request(endpoint, { method: "PATCH", data }),
   delete: (endpoint) => request(endpoint, { method: "DELETE" }),
 };
