@@ -53,6 +53,10 @@ exports.update = async (id, data) => {
   if (!data) throw httpError(400, "Datos inválidos");
   const cleanData = pick(data, allowedFields);
   requireFields(cleanData, allowedFields);
+
+  const existing = await db("trabajadores").where({ dni: cleanData.dni }).whereNot({ id }).first();
+  if (existing) throw httpError(409, "El DNI ya fue registrado por otro trabajador");
+
   const num = await db("trabajadores").where({ id }).update(cleanData);
   if (!num) throw httpError(404, "Trabajador no encontrado");
 };
