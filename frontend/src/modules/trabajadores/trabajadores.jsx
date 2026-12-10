@@ -155,14 +155,14 @@ export default function Workers() {
         />
       </Card>
       {totalPages > 1 && (
-        <nav className="pagination" aria-label="Paginación">
+        <nav className="pagination">
           <button
             type="button"
             className="btn btn-secondary"
             onClick={() => setPage(currentPage - 1)}
             disabled={currentPage === 1}
           >
-            <ChevronLeft size={20} aria-hidden="true" />
+            <ChevronLeft size={20}/>
           </button>
 
           <span>
@@ -175,7 +175,7 @@ export default function Workers() {
             onClick={() => setPage(currentPage + 1)}
             disabled={currentPage === totalPages}
           >
-            <ChevronRight size={20} aria-hidden="true" />
+            <ChevronRight size={20}/>
           </button>
         </nav>
       )}

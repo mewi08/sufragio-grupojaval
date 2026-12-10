@@ -16,25 +16,23 @@ export function CardCarousel({ children }) {
         <button
           type="button"
           className="carousel-arrow"
-          aria-label="Anterior"
           disabled={atStart}
           onClick={() => setIndex(index - 1)}
         >
-          <ChevronLeft size={22} aria-hidden="true" />
+          <ChevronLeft size={22}/>
         </button>
 
-        <p className="carousel-count" aria-live="polite">
+        <p className="carousel-count">
           {index + 1} de {items.length}
         </p>
 
         <button
           type="button"
           className="carousel-arrow"
-          aria-label="Siguiente"
           disabled={atEnd}
           onClick={() => setIndex(index + 1)}
         >
-          <ChevronRight size={22} aria-hidden="true" />
+          <ChevronRight size={22}/>
         </button>
       </div>
     </div>
