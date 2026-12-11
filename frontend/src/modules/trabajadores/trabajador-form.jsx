@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Alert } from "../../components/ui/alert";
-import { validarWorker } from "./trabajadores.validaton";
+import { validarWorker } from "./trabajadores.validator";
 
 const FIELDS = [
   {
