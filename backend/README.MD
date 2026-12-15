@@ -61,21 +61,6 @@ La API queda en `http://localhost:3000`.
 
 La tabla `participaciones` tiene una restricción única por elección y trabajador, así que la base de datos también impide votar dos veces.
 
-## Endpoints
-
-Todas las rutas usan el prefijo `/api/elecciones`. Ajusta los nombres si tu router usa otros.
-
-| Método | Ruta | Descripción |
-|---|---|---|
-| GET | `/todas` | Lista todas las elecciones |
-| GET | `/activa` | Devuelve la elección activa ahora (404 si no hay) |
-| GET | `/:id/candidatos` | Candidatos y propuestas de una elección |
-| GET | `/:id/resultados` | Votos por candidato, de mayor a menor |
-| GET | `/trabajador/:dni` | Busca un trabajador por DNI |
-| POST | `/votar` | Registra un voto|
-
-Si el servidor limita las peticiones y recibes un error 429, es el límite de `express-rate-limit`. Espera un momento y vuelve a intentar.
-
 ## Formato de respuesta
 
 Respuesta correcta:
